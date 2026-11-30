@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { DURACION_GUION, ejemploGuion, guion, precioManualGuion } from "@/presupuestin/guion";
-import { interpretar } from "@/presupuestin/interprete";
-import { buscarModismos } from "@/presupuestin/neutro";
-import { limites } from "@/presupuestin/config";
+import { DURACION_GUION, ejemploGuion, guion, precioManualGuion } from "@/importes/guion";
+import { interpretar } from "@/importes/interprete";
+import { buscarModismos } from "@/importes/neutro";
+import { limites } from "@/importes/config";
 
 describe("Guion del modo presentación", () => {
   it("sigue los seis pasos en orden y cabe en 60 segundos", () => {

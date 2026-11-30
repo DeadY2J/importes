@@ -37,5 +37,5 @@ a los 5 días y nada más.
    Cierre: "Del 'pásame el presupuesto' al 'sí' en dos minutos. ¿Lo probamos con tus precios?"
 
 **Modo presentación**: en la demo, el botón «Modo presentación» ejecuta este guion solo, con subtítulos y los mismos
-tiempos (`src/presupuestin/guion.ts`), incluido el móvil del cliente que firma. «Detener» y «Reiniciar» lo cortan y
+tiempos (`src/importes/guion.ts`), incluido el móvil del cliente que firma. «Detener» y «Reiniciar» lo cortan y
 dejan la demo como al principio. Útil para grabar el vídeo de una sola toma.

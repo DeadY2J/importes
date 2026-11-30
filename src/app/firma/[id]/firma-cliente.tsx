@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { formatoDinero, nombresUnidad } from "@/presupuestin/formato";
-import type { VistaCliente } from "@/presupuestin/servicio";
+import { formatoDinero, nombresUnidad } from "@/importes/formato";
+import type { VistaCliente } from "@/importes/servicio";
 import { Recorrido, Sello } from "../../documento";
 
 const fechaLarga = (iso: string, locale: string) => new Date(iso).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" });

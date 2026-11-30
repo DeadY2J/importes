@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { marca } from "@/presupuestin/config";
-import { eslogan, nombreMarca } from "@/presupuestin/marca";
-import { buscarModismos } from "@/presupuestin/neutro";
-import type { TerminoMercado } from "@/presupuestin/tipos";
+import { marca } from "@/importes/config";
+import { eslogan, nombreMarca } from "@/importes/marca";
+import { buscarModismos } from "@/importes/neutro";
+import type { TerminoMercado } from "@/importes/tipos";
 
 describe("marca", () => {
   it("se llama Importes y por defecto muestra el eslogan completo", () => {

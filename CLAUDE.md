@@ -10,15 +10,14 @@ presupuesto en PDF que el cliente revisa y firma desde un enlace enviado por Wha
 - `npm run typecheck` y `npm run build`: los ejecuta también la CI.
 
 ## Arquitectura (respétala)
-- `src/presupuestin/config.ts`: lo ÚNICO que cambia por cliente (oficio, catálogo con sinónimos, impuesto, moneda, condiciones, marca).
-- `src/presupuestin/marca.ts`: nombre visible (Importes) y eslogan según el mercado (`marca.termino`). La carpeta, la
-  cabecera `x-presupuestin-token` y la variable `PRESUPUESTIN_TOKEN` conservan el nombre antiguo a propósito.
-- `src/presupuestin/motor.ts`: cálculo en centavos y ciclo de vida (borrador → enviado → firmado/rechazado/vencido). Puro y testeable.
-- `src/presupuestin/interprete.ts`: notas de obra → líneas del catálogo. Determinista, sin IA. Lo que no reconoce queda
+- `src/importes/config.ts`: lo ÚNICO que cambia por cliente (oficio, catálogo con sinónimos, impuesto, moneda, condiciones, marca).
+- `src/importes/marca.ts`: nombre visible (Importes) y eslogan según el mercado (`marca.termino`).
+- `src/importes/motor.ts`: cálculo en centavos y ciclo de vida (borrador → enviado → firmado/rechazado/vencido). Puro y testeable.
+- `src/importes/interprete.ts`: notas de obra → líneas del catálogo. Determinista, sin IA. Lo que no reconoce queda
   "pendiente de precio": nunca inventa precios.
-- `src/presupuestin/pdf.ts` (pdf-lib), `whatsapp.ts` (mensaje + enlace wa.me, envío manual), `servicio.ts` (casos de uso y vistas).
-- `src/presupuestin/seguridad.ts`: clave del panel (PRESUPUESTIN_TOKEN), token por presupuesto para el cliente, límites, validación de imágenes.
-- `src/presupuestin/almacen.ts`: en memoria. Para producción se sustituye por Supabase sin tocar el motor.
+- `src/importes/pdf.ts` (pdf-lib), `whatsapp.ts` (mensaje + enlace wa.me, envío manual), `servicio.ts` (casos de uso y vistas).
+- `src/importes/seguridad.ts`: clave del panel (IMPORTES_TOKEN), token por presupuesto para el cliente, límites, validación de imágenes.
+- `src/importes/almacen.ts`: en memoria. Para producción se sustituye por Supabase sin tocar el motor.
 - `src/app/`: panel del autónomo (`taller.tsx`), página del cliente (`firma/[id]`) y rutas API.
 
 ## Convenciones

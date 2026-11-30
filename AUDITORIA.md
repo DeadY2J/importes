@@ -1,6 +1,6 @@
 # Auditoría · Importes
 
-Fecha: 27/11/2026 · Alcance: repositorio `presupuestin` (Next.js 16, almacén en memoria, sin integraciones externas).
+Fecha: 27/11/2026 · Alcance: repositorio `importes` (antes `presupuestin`) (Next.js 16, almacén en memoria, sin integraciones externas).
 Metodología: revisión de código de todas las rutas API y módulos, más comprobaciones ejecutadas (typecheck, tests,
 build, `npm audit`, cabeceras con `curl -I` y flujo completo con Playwright en escritorio y en iPhone 13 emulado).
 
@@ -15,13 +15,13 @@ medios y bajos documentados abajo, propios de una demo sin base de datos.
 |---|----------|----------|--------|
 | S1 | Alta | El enlace del cliente podría permitir ver o firmar presupuestos ajenos si usara ids previsibles. | **Evitado**: id `randomUUID` + token aleatorio de 192 bits por presupuesto, comparado en tiempo constante. Un token falso o de una versión anterior devuelve 404 (tests de servicio y de API). |
 | S2 | Alta | El cliente podría firmar un contenido distinto del que vio (el autónomo reabre y cambia cifras). | **Evitado**: la firma exige la huella SHA-256 del contenido visto; al reabrir cambia la versión y el token. Test incluido. |
-| S3 | Alta | Panel y API abiertos con datos reales de clientes. | **Mitigado**: con `PRESUPUESTIN_TOKEN` (≥16 caracteres) todo el panel exige `x-presupuestin-token`; si la clave es corta, 503. Sin clave es modo demo con datos ficticios. Tests incluidos. |
+| S3 | Alta | Panel y API abiertos con datos reales de clientes. | **Mitigado**: con `IMPORTES_TOKEN` (≥16 caracteres) todo el panel exige `x-importes-token`; si la clave es corta, 503. Sin clave es modo demo con datos ficticios. Tests incluidos. |
 | S4 | Media | Subida de archivos maliciosos disfrazados de imagen. | **Corregido**: solo data URL JPEG/PNG, se comprueba la firma binaria real (no el tipo declarado), tope de 1,5 MB por foto, 4 fotos, 200 KB por trazo. Tests incluidos. |
 | S5 | Media | Cuerpos JSON enormes para agotar memoria. | **Corregido**: 413 si `content-length` supera 2,5 MB; Zod limita longitudes de todos los campos. Test incluido. |
 | S6 | Media | Abuso de las rutas (fuerza bruta de tokens, spam de firmas). | **Corregido**: límites por IP (respuestas del cliente 10/min, vista 60/min, panel 20–240/min). Test incluido. En memoria: con varias instancias hace falta uno compartido (Upstash/Redis). |
 | S7 | Media | Cabeceras de seguridad. | **Corregido** en `next.config.ts`: nosniff, X-Frame-Options DENY, Referrer-Policy, Permissions-Policy (micrófono solo propio), HSTS, CSP mínima y sin `X-Powered-By`. Verificado con `curl -I`. La página del cliente usa además `referrer: no-referrer` para no filtrar el token. |
 | S8 | Media | CSP completa (script-src/style-src) no aplicada: Next.js necesita nonces. | **Corregido (28/11/2026)**: CSP completa con nonce por petición en `src/proxy.ts` (ver sección de revisión). |
-| S9 | Media | En modo demo cualquiera ve la lista y los enlaces de firma de todos los presupuestos. | Aceptado: solo hay datos ficticios y se avisa en la interfaz. No desplegar con clientes reales sin `PRESUPUESTIN_TOKEN`. |
+| S9 | Media | En modo demo cualquiera ve la lista y los enlaces de firma de todos los presupuestos. | Aceptado: solo hay datos ficticios y se avisa en la interfaz. No desplegar con clientes reales sin `IMPORTES_TOKEN`. |
 | S10 | Baja | Los errores internos podrían filtrar detalles. | **Corregido**: los errores del motor devuelven 409 con un mensaje para personas; cualquier otro, 500 genérico. |
 | S11 | Baja | La aceptación no guarda IP ni agente de usuario como evidencia. | Abierto (mejora de fase 2, con aviso de privacidad). |
 | S12 | Baja | Datos en memoria sin persistencia ni cifrado en reposo. | Abierto; se resuelve con Supabase (RLS por autónomo y bucket privado de fotos). |

@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { nuevoNonce, politicaCSP } from "@/presupuestin/csp";
+import { nuevoNonce, politicaCSP } from "@/importes/csp";
 
 /** Pone la CSP con nonce en cada página. Las rutas API y los estáticos no la necesitan. */
 export function proxy(request: NextRequest) {

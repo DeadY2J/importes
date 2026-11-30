@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nuevoNonce, politicaCSP } from "@/presupuestin/csp";
+import { nuevoNonce, politicaCSP } from "@/importes/csp";
 
 describe("CSP", () => {
   it("solo permite scripts con nonce, sin unsafe-inline ni unsafe-eval en producción", () => {
