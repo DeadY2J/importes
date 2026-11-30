@@ -72,7 +72,7 @@ cliente lo acepta con su firma desde el móvil.
 
 ## Decisiones tomadas en modo desatendido
 Jorge pidió no hacer preguntas. Estas son las decisiones y por qué:
-1. **Repo vacío**: `DeadY2J/presupuestin` existía sin commits. Para poder abrir un PR hice un commit inicial en `main`
+1. **Repo vacío**: `DeadY2J/importes` existía sin commits. Para poder abrir un PR hice un commit inicial en `main`
    con solo un README de una línea; todo el trabajo va en el PR.
 2. **Autónomo ficticio en México** (Instalaciones Ríos, Guadalajara, MXN, IVA 16 %): México es el mercado más grande de
    la región y el ejemplo de CFDI de la fase 2. Cambiar de país es cambiar `config.ts`.

@@ -201,17 +201,17 @@ export function vistaCliente(p: Presupuesto, ahora: Date = new Date()): VistaCli
 
 /* ── Instancia única del servidor (sobrevive a la recarga en caliente) ───── */
 
-const global = globalThis as unknown as { __presupuestin?: Servicio };
+const global = globalThis as unknown as { __importes?: Servicio };
 
 export function servicio(): Servicio {
-  if (!global.__presupuestin) {
-    global.__presupuestin = new Servicio();
-    global.__presupuestin.sembrar();
+  if (!global.__importes) {
+    global.__importes = new Servicio();
+    global.__importes.sembrar();
   }
-  return global.__presupuestin;
+  return global.__importes;
 }
 
 export function reiniciarDemo(): Servicio {
-  global.__presupuestin = undefined;
+  global.__importes = undefined;
   return servicio();
 }

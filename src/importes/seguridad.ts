@@ -1,8 +1,8 @@
 /**
  * Seguridad de las rutas API.
- *  - Panel del autónomo: en modo demo (sin PRESUPUESTIN_TOKEN) está abierto y solo
- *    hay datos ficticios. Con PRESUPUESTIN_TOKEN configurado exige la cabecera
- *    x-presupuestin-token: los presupuestos y los datos de los clientes son privados.
+ *  - Panel del autónomo: en modo demo (sin IMPORTES_TOKEN) está abierto y solo
+ *    hay datos ficticios. Con IMPORTES_TOKEN configurado exige la cabecera
+ *    x-importes-token: los presupuestos y los datos de los clientes son privados.
  *  - Enlace del cliente: cada presupuesto tiene su propio token aleatorio. El cliente
  *    solo ve y firma ese presupuesto, nunca los demás.
  *  - limitar(): límite de peticiones por clave (IP) en ventana deslizante, en memoria.
@@ -21,16 +21,16 @@ export function tokenAleatorio(): string {
 }
 
 export function modoDemo(): boolean {
-  return !process.env.PRESUPUESTIN_TOKEN?.trim();
+  return !process.env.IMPORTES_TOKEN?.trim();
 }
 
 export type Acceso = { ok: true } | { ok: false; estado: 401 | 503; error: string };
 
 export function accesoPanel(req: Request): Acceso {
-  const esperado = process.env.PRESUPUESTIN_TOKEN?.trim();
+  const esperado = process.env.IMPORTES_TOKEN?.trim();
   if (!esperado) return { ok: true };
-  if (esperado.length < 16) return { ok: false, estado: 503, error: "PRESUPUESTIN_TOKEN debe tener 16 caracteres o más." };
-  const recibido = req.headers.get("x-presupuestin-token") ?? "";
+  if (esperado.length < 16) return { ok: false, estado: 503, error: "IMPORTES_TOKEN debe tener 16 caracteres o más." };
+  const recibido = req.headers.get("x-importes-token") ?? "";
   return mismoSecreto(recibido, esperado) ? { ok: true } : { ok: false, estado: 401, error: "Clave de acceso incorrecta." };
 }
 
@@ -57,9 +57,9 @@ export function reiniciarLimites() {
   ventanas.clear();
 }
 
-/** Origen público para el enlace del cliente: PRESUPUESTIN_URL_PUBLICA o el de la petición. */
+/** Origen público para el enlace del cliente: IMPORTES_URL_PUBLICA o el de la petición. */
 export function origenPublico(req: Request): string {
-  const configurado = process.env.PRESUPUESTIN_URL_PUBLICA?.trim().replace(/\/$/, "");
+  const configurado = process.env.IMPORTES_URL_PUBLICA?.trim().replace(/\/$/, "");
   if (configurado && /^https?:\/\//.test(configurado)) return configurado;
   return new URL(req.url).origin;
 }

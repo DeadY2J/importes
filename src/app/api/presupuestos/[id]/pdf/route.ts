@@ -1,7 +1,7 @@
-import { error, guardiaPanel, manejar } from "@/presupuestin/api";
-import { generarPdf } from "@/presupuestin/pdf";
-import { ipDe, limitar, mismoSecreto } from "@/presupuestin/seguridad";
-import { servicio } from "@/presupuestin/servicio";
+import { error, guardiaPanel, manejar } from "@/importes/api";
+import { generarPdf } from "@/importes/pdf";
+import { ipDe, limitar, mismoSecreto } from "@/importes/seguridad";
+import { servicio } from "@/importes/servicio";
 
 export const dynamic = "force-dynamic";
 

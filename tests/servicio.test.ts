@@ -1,12 +1,12 @@
 import { PDFDocument } from "pdf-lib";
 import { describe, expect, it } from "vitest";
-import { audiosDeEjemplo, catalogo, condiciones, negocio } from "@/presupuestin/config";
-import { huella } from "@/presupuestin/motor";
-import { buscarModismos } from "@/presupuestin/neutro";
-import { generarPdf, textoSeguro } from "@/presupuestin/pdf";
-import { decodificarImagen, mismoSecreto } from "@/presupuestin/seguridad";
-import { Servicio, vistaCliente, vistaPanel } from "@/presupuestin/servicio";
-import { mensajeEnvio, numeroWhatsApp } from "@/presupuestin/whatsapp";
+import { audiosDeEjemplo, catalogo, condiciones, negocio } from "@/importes/config";
+import { huella } from "@/importes/motor";
+import { buscarModismos } from "@/importes/neutro";
+import { generarPdf, textoSeguro } from "@/importes/pdf";
+import { decodificarImagen, mismoSecreto } from "@/importes/seguridad";
+import { Servicio, vistaCliente, vistaPanel } from "@/importes/servicio";
+import { mensajeEnvio, numeroWhatsApp } from "@/importes/whatsapp";
 
 const ahora = new Date("2026-11-27T12:00:00Z");
 // PNG de 1×1 píxel.
@@ -135,7 +135,7 @@ describe("WhatsApp y español neutro", () => {
 describe("interfaz en español neutro", () => {
   it("los textos de la interfaz y del PDF no llevan voseo ni modismos", async () => {
     const { readFileSync } = await import("node:fs");
-    for (const archivo of ["src/app/taller.tsx", "src/app/firma/[id]/firma-cliente.tsx", "src/presupuestin/pdf.ts", "src/presupuestin/motor.ts"]) {
+    for (const archivo of ["src/app/taller.tsx", "src/app/firma/[id]/firma-cliente.tsx", "src/importes/pdf.ts", "src/importes/motor.ts"]) {
       expect(buscarModismos(readFileSync(archivo, "utf8")), archivo).toEqual([]);
     }
   });

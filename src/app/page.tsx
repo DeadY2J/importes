@@ -1,6 +1,6 @@
-import { audiosDeEjemplo, catalogo, condiciones, impuesto, moneda, negocio } from "@/presupuestin/config";
-import { eslogan, nombreMarca } from "@/presupuestin/marca";
-import { modoDemo } from "@/presupuestin/seguridad";
+import { audiosDeEjemplo, catalogo, condiciones, impuesto, moneda, negocio } from "@/importes/config";
+import { eslogan, nombreMarca } from "@/importes/marca";
+import { modoDemo } from "@/importes/seguridad";
 import { Taller } from "./taller";
 
 export const dynamic = "force-dynamic";

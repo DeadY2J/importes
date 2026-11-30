@@ -1,4 +1,4 @@
-import { eslogan, nombreMarca } from "@/presupuestin/marca";
+import { eslogan, nombreMarca } from "@/importes/marca";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { connection } from "next/server";

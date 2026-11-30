@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { audiosDeEjemplo, catalogo } from "@/presupuestin/config";
-import { buscarPartida, extraerCantidad, frases, interpretar, normalizar } from "@/presupuestin/interprete";
+import { audiosDeEjemplo, catalogo } from "@/importes/config";
+import { buscarPartida, extraerCantidad, frases, interpretar, normalizar } from "@/importes/interprete";
 
 const ids = () => {
   let n = 0;

@@ -1,11 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { formatoDinero, nombresEstado, nombresUnidad } from "@/presupuestin/formato";
-import { guion, ejemploGuion, precioManualGuion, DURACION_GUION } from "@/presupuestin/guion";
-import { interpretar } from "@/presupuestin/interprete";
-import type { VistaPanel } from "@/presupuestin/servicio";
-import type { Cliente, Estado, Linea, Unidad } from "@/presupuestin/tipos";
+import { formatoDinero, nombresEstado, nombresUnidad } from "@/importes/formato";
+import { guion, ejemploGuion, precioManualGuion, DURACION_GUION } from "@/importes/guion";
+import { interpretar } from "@/importes/interprete";
+import type { VistaPanel } from "@/importes/servicio";
+import type { Cliente, Estado, Linea, Unidad } from "@/importes/tipos";
 import { Recorrido, Sello } from "./documento";
 import { BarraPresentacion, TelefonoCliente, type FaseTelefono } from "./presentacion";
 
@@ -25,7 +25,7 @@ type Props = {
   impuesto: { nombre: string; tasa: number };
 };
 
-const CLAVE_SESION = "presupuestin-clave";
+const CLAVE_SESION = "importes-clave";
 const clienteVacio: Cliente = { nombre: "", telefono: "", direccion: "" };
 
 /** Marca de estado en el archivo de presupuestos. El rojo solo para lo aprobado, como el sello. */
@@ -124,7 +124,7 @@ export function Taller(props: Props) {
     async <T,>(ruta: string, init: RequestInit = {}): Promise<T> => {
       const res = await fetch(ruta, {
         ...init,
-        headers: { "Content-Type": "application/json", ...(clave ? { "x-presupuestin-token": clave } : {}), ...init.headers },
+        headers: { "Content-Type": "application/json", ...(clave ? { "x-importes-token": clave } : {}), ...init.headers },
       });
       const datos = await res.json().catch(() => ({}));
       if (res.status === 401 || res.status === 503) setPideClave(true);

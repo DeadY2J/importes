@@ -1,6 +1,6 @@
-import { error, esquemaRespuesta, leerJson, manejar } from "@/presupuestin/api";
-import { ipDe, limitar, mismoSecreto } from "@/presupuestin/seguridad";
-import { servicio, vistaCliente } from "@/presupuestin/servicio";
+import { error, esquemaRespuesta, leerJson, manejar } from "@/importes/api";
+import { ipDe, limitar, mismoSecreto } from "@/importes/seguridad";
+import { servicio, vistaCliente } from "@/importes/servicio";
 
 export const dynamic = "force-dynamic";
 type Ctx = { params: Promise<{ id: string }> };

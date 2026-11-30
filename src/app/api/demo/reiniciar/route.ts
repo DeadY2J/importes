@@ -1,6 +1,6 @@
-import { error } from "@/presupuestin/api";
-import { ipDe, limitar, modoDemo } from "@/presupuestin/seguridad";
-import { reiniciarDemo } from "@/presupuestin/servicio";
+import { error } from "@/importes/api";
+import { ipDe, limitar, modoDemo } from "@/importes/seguridad";
+import { reiniciarDemo } from "@/importes/servicio";
 
 export function POST(req: Request) {
   if (!modoDemo()) return new Response(null, { status: 404 });

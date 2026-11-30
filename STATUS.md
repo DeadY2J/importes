@@ -4,9 +4,10 @@
 - Nombre visible «Importes» con el eslogan «Presupuestos y cotizaciones firmados desde WhatsApp» en el panel, el título
   de la página, la página del cliente y los metadatos del PDF.
 - `marca.termino` en `config.ts` adapta el eslogan al mercado («Cotizaciones firmadas…» o «Presupuestos firmados…»);
-  lógica en `src/presupuestin/marca.ts` con test (50 tests).
-- Sin tocar: carpeta `src/presupuestin`, `PRESUPUESTIN_TOKEN`, cabecera `x-presupuestin-token`, repo de GitHub y URL
-  de Vercel (presupuestin.vercel.app). Renombrar repo y proyecto de Vercel queda pendiente de decidir.
+  lógica en `src/importes/marca.ts` con test (50 tests).
+- Segundo paso (mismo día): renombrado todo lo interno. Carpeta `src/importes`, variables `IMPORTES_TOKEN` e
+  `IMPORTES_URL_PUBLICA` (antes `PRESUPUESTIN_*`), cabecera `x-importes-token`, paquete `importes`, repo
+  `DeadY2J/importes` (GitHub redirige el nombre antiguo) y URL prevista `importes.vercel.app`.
 
 ## Test de humo con Playwright (28/11/2026, PR de prioridad 4)
 - `e2e/humo.spec.ts` en escritorio y móvil (Pixel 7): portada con CSP y sin errores ni desbordamiento; flujo completo
@@ -18,7 +19,7 @@
   barra de progreso. Reinicia la demo, reproduce el audio del baño, pone precio a la línea marcada, envía, simula el
   móvil del cliente (la firma pasa por la ruta real del cliente con su token) y cae el sello «Aprobado».
 - «Detener», «Reiniciar» y «Repetir». Mientras corre, el resto del panel queda inerte para no interferir.
-- Guion como datos en `src/presupuestin/guion.ts`, con test (orden, 60 s, línea sin precio, español neutro): 46 tests.
+- Guion como datos en `src/importes/guion.ts`, con test (orden, 60 s, línea sin precio, español neutro): 46 tests.
 
 ## Rediseño visual (28/11/2026, PR de prioridad 1)
 - Identidad propia: documento formal en blanco frío, tinta azul (#1D3F95) y un único rojo para el sello «Aprobado» (#C3202E).

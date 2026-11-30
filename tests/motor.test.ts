@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { condiciones, impuesto } from "@/presupuestin/config";
-import { bloqueosDeEnvio, calcular, editar, enviar, estadoEn, firmar, huella, rechazar, reabrir } from "@/presupuestin/motor";
-import type { Linea, Presupuesto } from "@/presupuestin/tipos";
+import { condiciones, impuesto } from "@/importes/config";
+import { bloqueosDeEnvio, calcular, editar, enviar, estadoEn, firmar, huella, rechazar, reabrir } from "@/importes/motor";
+import type { Linea, Presupuesto } from "@/importes/tipos";
 
 const ahora = new Date("2026-11-27T12:00:00Z");
 const DIA = 86_400_000;

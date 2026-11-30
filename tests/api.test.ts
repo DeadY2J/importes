@@ -2,25 +2,25 @@ import { afterEach, describe, expect, it } from "vitest";
 import { GET as listar, POST as crear } from "@/app/api/presupuestos/route";
 import { GET as verFirma, POST as responder } from "@/app/api/firma/[id]/route";
 import { GET as pdf } from "@/app/api/presupuestos/[id]/pdf/route";
-import { reiniciarLimites } from "@/presupuestin/seguridad";
-import { reiniciarDemo } from "@/presupuestin/servicio";
+import { reiniciarLimites } from "@/importes/seguridad";
+import { reiniciarDemo } from "@/importes/servicio";
 
 const json = (url: string, cuerpo: unknown, cabeceras: Record<string, string> = {}) =>
   new Request(url, { method: "POST", headers: { "Content-Type": "application/json", ...cabeceras }, body: JSON.stringify(cuerpo) });
 const ctx = (id: string) => ({ params: Promise.resolve({ id }) });
 
 afterEach(() => {
-  delete process.env.PRESUPUESTIN_TOKEN;
+  delete process.env.IMPORTES_TOKEN;
   reiniciarLimites();
 });
 
 describe("rutas API", () => {
-  it("con PRESUPUESTIN_TOKEN el panel exige la clave", async () => {
-    process.env.PRESUPUESTIN_TOKEN = "clave-de-prueba-larga-123";
+  it("con IMPORTES_TOKEN el panel exige la clave", async () => {
+    process.env.IMPORTES_TOKEN = "clave-de-prueba-larga-123";
     expect((await listar(new Request("http://x/api/presupuestos"))).status).toBe(401);
-    expect((await listar(new Request("http://x/api/presupuestos", { headers: { "x-presupuestin-token": "otra" } }))).status).toBe(401);
-    expect((await listar(new Request("http://x/api/presupuestos", { headers: { "x-presupuestin-token": "clave-de-prueba-larga-123" } }))).status).toBe(200);
-    process.env.PRESUPUESTIN_TOKEN = "corta";
+    expect((await listar(new Request("http://x/api/presupuestos", { headers: { "x-importes-token": "otra" } }))).status).toBe(401);
+    expect((await listar(new Request("http://x/api/presupuestos", { headers: { "x-importes-token": "clave-de-prueba-larga-123" } }))).status).toBe(200);
+    process.env.IMPORTES_TOKEN = "corta";
     expect((await listar(new Request("http://x/api/presupuestos"))).status).toBe(503);
   });
 

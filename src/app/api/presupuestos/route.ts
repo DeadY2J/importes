@@ -1,6 +1,6 @@
-import { error, esquemaCrear, guardiaPanel, leerJson, manejar } from "@/presupuestin/api";
-import { origenPublico } from "@/presupuestin/seguridad";
-import { servicio, vistaPanel } from "@/presupuestin/servicio";
+import { error, esquemaCrear, guardiaPanel, leerJson, manejar } from "@/importes/api";
+import { origenPublico } from "@/importes/seguridad";
+import { servicio, vistaPanel } from "@/importes/servicio";
 
 export const dynamic = "force-dynamic";
 

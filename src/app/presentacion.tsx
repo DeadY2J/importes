@@ -2,7 +2,7 @@
 
 /** Modo presentación: subtítulos del guion de 60 s y el móvil simulado del cliente. */
 import { useEffect, useState } from "react";
-import { DURACION_GUION, guion } from "@/presupuestin/guion";
+import { DURACION_GUION, guion } from "@/importes/guion";
 
 export type FaseTelefono = "revisa" | "firma" | "listo";
 

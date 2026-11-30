@@ -29,10 +29,10 @@ npm test           # 50 tests
 En el panel: toca **Baño de la familia Gómez** → **Armar presupuesto** → pon precio a la línea marcada → **Guardar** →
 **Enviar por WhatsApp** → **Abrir como el cliente (demo)** → firma. Vuelve al panel: se sella solo.
 
-Variables opcionales en `.env.example` (`PRESUPUESTIN_TOKEN` cierra el panel con clave).
+Variables opcionales en `.env.example` (`IMPORTES_TOKEN` cierra el panel con clave).
 
 ## Adaptarlo a otro autónomo
-Todo está en `src/presupuestin/config.ts`: datos del negocio, moneda, impuesto, condiciones y catálogo con los
+Todo está en `src/importes/config.ts`: datos del negocio, moneda, impuesto, condiciones y catálogo con los
 sinónimos con que el autónomo nombra cada partida.
 
 El eslogan se adapta al mercado con `marca.termino` en ese mismo archivo: `"ambos"` (por defecto, eslogan completo),
