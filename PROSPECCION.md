@@ -1,4 +1,4 @@
-# Prospección · Presupuestín (fase 6)
+# Prospección · Importes (fase 6)
 
 ## Perfil de cliente ideal
 - **Quién**: autónomo o empresa de 1 a 5 personas de oficios con visita previa: plomería, electricidad, reformas, pintura,

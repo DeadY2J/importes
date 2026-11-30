@@ -1,4 +1,4 @@
-# Auditoría · Presupuestín
+# Auditoría · Importes
 
 Fecha: 27/11/2026 · Alcance: repositorio `presupuestin` (Next.js 16, almacén en memoria, sin integraciones externas).
 Metodología: revisión de código de todas las rutas API y módulos, más comprobaciones ejecutadas (typecheck, tests,

@@ -5,6 +5,7 @@
  */
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "pdf-lib";
 import { condiciones, impuesto, moneda, negocio } from "./config";
+import { nombreMarca } from "./marca";
 import { calcular, estadoEn, formatoDinero, huella } from "./motor";
 import { nombresUnidad } from "./formato";
 import type { Presupuesto } from "./tipos";
@@ -61,8 +62,8 @@ export async function generarPdf(p: Presupuesto, ahora: Date = new Date()): Prom
   const doc = await PDFDocument.create();
   doc.setTitle(`Presupuesto ${p.numero}`);
   doc.setAuthor(negocio.nombre);
-  doc.setProducer("Presupuestín");
-  doc.setCreator("Presupuestín");
+  doc.setProducer(nombreMarca);
+  doc.setCreator(nombreMarca);
   const normal = await doc.embedFont(StandardFonts.Helvetica);
   const negrita = await doc.embedFont(StandardFonts.HelveticaBold);
   const t = calcular(p);

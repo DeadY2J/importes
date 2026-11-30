@@ -1,10 +1,10 @@
 /**
- * Configuración del cliente: lo ÚNICO que cambia para adaptar Presupuestín a
+ * Configuración del cliente: lo ÚNICO que cambia para adaptar Importes a
  * otro autónomo (oficio, catálogo de precios, impuestos, condiciones, moneda).
  * El autónomo y su catálogo son ficticios. Los precios están en centavos para
  * no arrastrar errores de coma flotante.
  */
-import type { Partida } from "./tipos";
+import type { Partida, TerminoMercado } from "./tipos";
 
 export const negocio = {
   nombre: "Instalaciones Ríos",
@@ -18,6 +18,12 @@ export const negocio = {
   correo: "contacto@instalaciones-rios.example",
   idRegistro: "RFC de ejemplo: XAXX010101000",
 };
+
+/**
+ * Marca visible. `termino` elige la palabra del eslogan según el mercado:
+ * "ambos" (por defecto, eslogan completo), "presupuestos" o "cotizaciones".
+ */
+export const marca = { nombre: "Importes", termino: "ambos" as TerminoMercado };
 
 export const moneda = { codigo: "MXN", locale: "es-MX" };
 

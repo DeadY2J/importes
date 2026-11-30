@@ -1,3 +1,4 @@
+import { eslogan, nombreMarca } from "@/presupuestin/marca";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { connection } from "next/server";
@@ -21,8 +22,8 @@ const newsreader = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Presupuestín",
-  description: "De las notas y fotos de la obra a un presupuesto en PDF que tu cliente firma desde WhatsApp.",
+  title: `${nombreMarca} · ${eslogan()}`,
+  description: `${eslogan()}. De las notas y fotos de la obra a un PDF que tu cliente firma desde un enlace.`,
   robots: { index: false, follow: false },
 };
 
