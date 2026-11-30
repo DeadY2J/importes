@@ -1,4 +1,6 @@
-# Presupuestín
+# Importes
+
+**Presupuestos y cotizaciones firmados desde WhatsApp.**
 
 De las notas, audios y fotos de la obra a un presupuesto en PDF que tu cliente firma desde WhatsApp.
 Cuarta demo de la Fábrica de software para pymes de Latinoamérica (autónomos de oficios).
@@ -9,7 +11,7 @@ Cuarta demo de la Fábrica de software para pymes de Latinoamérica (autónomos 
 1. **Desde la obra**: dictas o escribes lo que ves ("cambiar 2 llaves mezcladoras, 6 m2 de azulejo, 3 horas de mano de
    obra") y añades fotos.
 2. **Armar presupuesto**: el intérprete lo convierte en partidas con tus precios de catálogo. Lo que no reconoce queda
-   marcado "por definir": Presupuestín no inventa precios.
+   marcado "por definir": Importes no inventa precios.
 3. **Enviar por WhatsApp**: mensaje listo y enlace personal para el cliente; lo envías tú desde tu teléfono.
 4. **El cliente firma** desde el móvil (nombre + firma con el dedo) y tu panel recibe el sello rojo «Aprobado» al instante.
 5. **PDF** con tus datos, fotos de la obra, totales con IVA, anticipo y la constancia de aceptación con huella SHA-256.
@@ -22,7 +24,7 @@ Cuarta demo de la Fábrica de software para pymes de Latinoamérica (autónomos 
 ```bash
 npm install
 npm run dev        # http://localhost:3000, modo demo sin claves
-npm test           # 40 tests
+npm test           # 50 tests
 ```
 En el panel: toca **Baño de la familia Gómez** → **Armar presupuesto** → pon precio a la línea marcada → **Guardar** →
 **Enviar por WhatsApp** → **Abrir como el cliente (demo)** → firma. Vuelve al panel: se sella solo.
@@ -32,6 +34,10 @@ Variables opcionales en `.env.example` (`PRESUPUESTIN_TOKEN` cierra el panel con
 ## Adaptarlo a otro autónomo
 Todo está en `src/presupuestin/config.ts`: datos del negocio, moneda, impuesto, condiciones y catálogo con los
 sinónimos con que el autónomo nombra cada partida.
+
+El eslogan se adapta al mercado con `marca.termino` en ese mismo archivo: `"ambos"` (por defecto, eslogan completo),
+`"cotizaciones"` (México, Colombia, Chile: «Cotizaciones firmadas desde WhatsApp») o `"presupuestos"` (Argentina,
+España: «Presupuestos firmados desde WhatsApp»).
 
 ## Guion del vídeo de 60 s
 1. (0–10 s) Plano del móvil en una obra: "Esto me llevaba una noche entera".

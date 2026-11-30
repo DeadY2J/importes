@@ -1,4 +1,12 @@
-# Estado · Presupuestín (28/11/2026)
+# Estado · Importes (30/11/2026)
+
+## Cambio de nombre: Presupuestín → Importes (30/11/2026)
+- Nombre visible «Importes» con el eslogan «Presupuestos y cotizaciones firmados desde WhatsApp» en el panel, el título
+  de la página, la página del cliente y los metadatos del PDF.
+- `marca.termino` en `config.ts` adapta el eslogan al mercado («Cotizaciones firmadas…» o «Presupuestos firmados…»);
+  lógica en `src/presupuestin/marca.ts` con test (50 tests).
+- Sin tocar: carpeta `src/presupuestin`, `PRESUPUESTIN_TOKEN`, cabecera `x-presupuestin-token`, repo de GitHub y URL
+  de Vercel (presupuestin.vercel.app). Renombrar repo y proyecto de Vercel queda pendiente de decidir.
 
 ## Test de humo con Playwright (28/11/2026, PR de prioridad 4)
 - `e2e/humo.spec.ts` en escritorio y móvil (Pixel 7): portada con CSP y sin errores ni desbordamiento; flujo completo

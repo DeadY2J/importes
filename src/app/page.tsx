@@ -1,4 +1,5 @@
 import { audiosDeEjemplo, catalogo, condiciones, impuesto, moneda, negocio } from "@/presupuestin/config";
+import { eslogan, nombreMarca } from "@/presupuestin/marca";
 import { modoDemo } from "@/presupuestin/seguridad";
 import { Taller } from "./taller";
 
@@ -8,6 +9,7 @@ export default function Inicio() {
   return (
     <Taller
       demo={modoDemo()}
+      marca={{ nombre: nombreMarca, eslogan: eslogan() }}
       negocio={negocio}
       catalogo={catalogo.map(({ id, nombre, unidad, precio }) => ({ id, nombre, unidad, precio }))}
       ejemplos={audiosDeEjemplo}

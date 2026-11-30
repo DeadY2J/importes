@@ -1,8 +1,8 @@
 {
-  "name": "presupuestin",
+  "name": "importes",
   "version": "0.1.0",
   "private": true,
-  "description": "Presupuestín: de las notas y fotos de la obra a un presupuesto en PDF que el cliente firma desde un enlace de WhatsApp.",
+  "description": "Importes. Presupuestos y cotizaciones firmados desde WhatsApp: de las notas y fotos de la obra a un presupuesto en PDF que el cliente firma desde un enlace de WhatsApp.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

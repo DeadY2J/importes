@@ -68,3 +68,9 @@ export type Totales = {
   saldo: number;
   pendientes: number;
 };
+
+/**
+ * Palabra del eslogan según el mercado: "cotizaciones" se usa más en México,
+ * Colombia o Chile; "presupuestos", en Argentina o España. "ambos" las muestra juntas.
+ */
+export type TerminoMercado = "ambos" | "presupuestos" | "cotizaciones";

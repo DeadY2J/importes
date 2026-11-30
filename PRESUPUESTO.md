@@ -1,6 +1,6 @@
-# Presupuesto · Presupuestín (fase 5)
+# Presupuesto · Importes (fase 5)
 
-Plantilla para presupuestar Presupuestín a un cliente propio. Las tarifas quedan sin rellenar a propósito:
+Plantilla para presupuestar Importes a un cliente propio. Las tarifas quedan sin rellenar a propósito:
 **[TARIFA_HORA_USD]** y **[CUOTA_MENSUAL_USD]** las fija Jorge en cada caso.
 Las horas salen de `ALCANCE.md`; la base ya existe, así que el cliente paga la adaptación, no el desarrollo desde cero.
 
@@ -53,5 +53,5 @@ pagos manuales desde 100 € y no captar al cliente final durante 12 meses. Si e
 debajo de [TARIFA_HORA_USD], no compensa.
 
 ## 7. PDF
-Este mismo flujo es el que hace Presupuestín: cuando Jorge tenga sus tarifas, puede cargar estos conceptos como catálogo
+Este mismo flujo es el que hace Importes: cuando Jorge tenga sus tarifas, puede cargar estos conceptos como catálogo
 (unidad "h") y generar con la propia app el PDF que envía al cliente.

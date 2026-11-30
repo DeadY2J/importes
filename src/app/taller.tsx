@@ -15,6 +15,8 @@ type WhatsApp = { texto: string; enlace: string; numero: string | null };
 
 type Props = {
   demo: boolean;
+  /** Nombre y eslogan de la marca (el eslogan depende del mercado, ver config.ts). */
+  marca: { nombre: string; eslogan: string };
   negocio: { nombre: string; titular: string; oficio: string; ciudad: string };
   catalogo: PartidaVisible[];
   ejemplos: Ejemplo[];
@@ -469,7 +471,10 @@ export function Taller(props: Props) {
   return (
     <div className="min-h-dvh">
       <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
-        <p className="serif text-2xl font-semibold italic text-tinta">Presupuestín</p>
+        <div>
+          <p className="serif text-2xl font-semibold italic leading-none text-tinta">{props.marca.nombre}</p>
+          <p className="mt-1 text-sm text-grafito">{props.marca.eslogan}</p>
+        </div>
         {props.demo && (
           <div className="flex flex-wrap items-center gap-2 text-sm">
             <span className="text-grafito">Demo con datos ficticios</span>
@@ -784,7 +789,7 @@ export function Taller(props: Props) {
               <div className="mt-5 space-y-3">
                 {editable && pendientesLocal > 0 && (
                   <p className="text-sm text-noche">
-                    <span className="marcador">Pon precio a {pendientesLocal === 1 ? "la línea marcada" : `las ${pendientesLocal} líneas marcadas`}</span> para poder enviarlo. Presupuestín no inventa precios que no están en tu lista.
+                    <span className="marcador">Pon precio a {pendientesLocal === 1 ? "la línea marcada" : `las ${pendientesLocal} líneas marcadas`}</span> para poder enviarlo. Importes no inventa precios que no están en tu lista.
                   </p>
                 )}
                 {actual.estado === "rechazado" && actual.rechazo && (

@@ -1,4 +1,4 @@
-# Fábrica · Presupuestín
+# Fábrica · Importes
 
 Proyecto de Jorge Lamelas: cuarta demo de la Fábrica de software para pymes de Latinoamérica.
 Para autónomos de oficios (plomería, electricidad, reformas): de las notas, audios y fotos de la obra a un
@@ -10,7 +10,9 @@ presupuesto en PDF que el cliente revisa y firma desde un enlace enviado por Wha
 - `npm run typecheck` y `npm run build`: los ejecuta también la CI.
 
 ## Arquitectura (respétala)
-- `src/presupuestin/config.ts`: lo ÚNICO que cambia por cliente (oficio, catálogo con sinónimos, impuesto, moneda, condiciones).
+- `src/presupuestin/config.ts`: lo ÚNICO que cambia por cliente (oficio, catálogo con sinónimos, impuesto, moneda, condiciones, marca).
+- `src/presupuestin/marca.ts`: nombre visible (Importes) y eslogan según el mercado (`marca.termino`). La carpeta, la
+  cabecera `x-presupuestin-token` y la variable `PRESUPUESTIN_TOKEN` conservan el nombre antiguo a propósito.
 - `src/presupuestin/motor.ts`: cálculo en centavos y ciclo de vida (borrador → enviado → firmado/rechazado/vencido). Puro y testeable.
 - `src/presupuestin/interprete.ts`: notas de obra → líneas del catálogo. Determinista, sin IA. Lo que no reconoce queda
   "pendiente de precio": nunca inventa precios.

@@ -265,7 +265,7 @@ export function FirmaCliente({ id, token }: { id: string; token: string }) {
         <p className="mt-6 text-grafito" role="status">Este presupuesto venció. Pide a {p.negocio.titular} que te envíe uno actualizado.</p>
       )}
 
-      <p className="mt-10 text-center text-xs text-grafito">Presupuesto generado con Presupuestín. No es una factura.</p>
+      <p className="mt-10 text-center text-xs text-grafito">Presupuesto generado con Importes. No es una factura.</p>
     </main>
   );
 }
