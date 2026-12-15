@@ -39,3 +39,33 @@ a los 5 días y nada más.
 **Modo presentación**: en la demo, el botón «Modo presentación» ejecuta este guion solo, con subtítulos y los mismos
 tiempos (`src/importes/guion.ts`), incluido el móvil del cliente que firma. «Detener» y «Reiniciar» lo cortan y
 dejan la demo como al principio. Útil para grabar el vídeo de una sola toma.
+
+## Piloto de 7 días
+
+Oferta de cierre para quien respondió y vio la demo: probarlo una semana con su negocio real antes de decidir.
+Se ofrece en la segunda conversación, nunca en el primer mensaje.
+
+**Reglas comunes**
+- Día 0 (30 minutos con el dueño): se acuerdan **una sola cosa que medir**, cómo está hoy y **qué cifra decide si
+  sigue**. Se apunta antes de empezar; si no hay datos de partida, se dice y se mide desde cero.
+- Mensajes a clientes del negocio: siempre uno a uno, revisados y enviados a mano por una persona.
+- Día 7 (20 minutos): se miran los números juntos. Si se alcanzó la cifra, se pasa al presupuesto en PDF (fase 5).
+  Si no, se termina sin compromiso: se entregan sus datos exportados y se borran de la demo.
+- Límite de preparación por parte de Jorge: [HORAS_MAX_PILOTO] h. Precio del piloto: [PRECIO_PILOTO]
+  (gratis o descontado del presupuesto si sigue).
+
+**Qué se prueba**: todos los presupuestos de la semana se hacen con Importes, con el catálogo y los precios del autónomo.
+
+| Qué se mide | Cifra que decide (ejemplo, se ajusta el día 0) |
+|---|---|
+| Tiempo desde la visita hasta enviar el presupuesto | menos de 1 hora (hoy suele ser de días) |
+| Presupuestos firmados por el cliente desde el enlace | 2 o más |
+| Partidas que quedaron «pendiente de precio» | cada vez menos (se añaden al catálogo) |
+
+Texto para ofrecerlo:
+
+> Si te parece, lo probamos 7 días con tus precios: me pasas tu lista de trabajos más habituales y esta semana preparas
+> todos los presupuestos desde aquí. Al final contamos cuántos enviaste el mismo día y cuántos te firmaron, y decides.
+
+**Antes de ofrecerlo (interno)**: guardar presupuestos en Supabase (hoy el almacén es en memoria y el enlace de firma
+se perdería con un despliegue) y cargar su catálogo en `config.ts`.
