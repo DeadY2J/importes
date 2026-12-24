@@ -26,9 +26,13 @@ Las horas salen de `ALCANCE.md`; la base ya existe, así que el cliente paga la 
 
 ## 3. Mantenimiento mensual
 
-**[CUOTA_MENSUAL_USD] / mes**, que incluye: alojamiento en Vercel y Supabase en planes gratuitos o de entrada,
+**[CUOTA_MENSUAL_USD] / mes**, que incluye: alojamiento, base de datos,
 copias de seguridad, actualizaciones de seguridad, cambios menores del catálogo y precios (hasta 1 h/mes) y soporte por
 WhatsApp en horario laboral. Los costes de terceros de la sección 2 se facturan aparte, al costo.
+
+Alojamiento y base de datos, incluidos en la cuota:
+- Alojamiento: plan de pago apto para uso comercial (Vercel Pro, desde 20 USD al mes, o alternativa equivalente).
+- Base de datos: según la tarifa vigente del proveedor.
 
 ## 4. Moneda local
 
